@@ -23,6 +23,11 @@ public enum BrowserHiddenWebViewDiscardPolicy {
     public static let defaultMemoryBudgetMB = 2048
     public static let minimumMemoryBudgetMB = 256
     public static let maximumMemoryBudgetMB = 65536
+    /// Hidden panes the memory budget lets keep a live page. A WebContent
+    /// footprint leaves out the tiles each page keeps rendered in cmux and the
+    /// GPU, about 280 MB for an Agent Chat transcript, so the budget alone let
+    /// 27 hidden chat panes hold about 7.5 GB.
+    public static let maximumLiveHiddenPanes = 8
     public static let autoRestoreKey = "browserAutoRestoreUnloadedPages"
     public static let defaultAutoRestore = true
 

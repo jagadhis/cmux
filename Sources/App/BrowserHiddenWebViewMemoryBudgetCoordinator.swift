@@ -27,7 +27,8 @@ final class BrowserHiddenWebViewMemoryBudgetCoordinator {
     }
 
     /// Discards hidden panes, hidden longest first, until the memory their
-    /// web content holds fits the budget.
+    /// web content holds fits the budget and no more than
+    /// ``BrowserHiddenWebViewDiscardPolicy/maximumLiveHiddenPanes`` keep a live page.
     ///
     /// - Returns: The number of panes discarded.
     @discardableResult
@@ -41,7 +42,10 @@ final class BrowserHiddenWebViewMemoryBudgetCoordinator {
         // is nothing to plan, so skip the per-pane checks and process reads.
         guard panels.contains(where: { !$0.isWebViewVisibleInUI }) else { return 0 }
         let panes = panels.map { $0.hiddenMemoryBudgetPane(now: now, processIdentifier: processIdentifier) }
-        let planner = BrowserHiddenWebViewMemoryBudgetPlanner(budgetMB: policy.memoryBudgetMB(defaults: policyDefaults))
+        let planner = BrowserHiddenWebViewMemoryBudgetPlanner(
+            budgetMB: policy.memoryBudgetMB(defaults: policyDefaults),
+            maximumLiveHiddenPanes: policy.maximumLiveHiddenPanes
+        )
         let plan = planner.plan(panes: panes, footprintBytes: footprintBytes)
         guard !plan.panesToDiscard.isEmpty else { return 0 }
 

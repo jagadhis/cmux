@@ -7,6 +7,10 @@ public import Foundation
 /// Panes can share a WebContent process, which frees its memory only once no
 /// pane uses it, so the process is the unit of eviction. A process that also
 /// backs a visible pane is not hidden memory and is never counted.
+///
+/// A WebContent footprint misses the tiles each live page keeps rendered in
+/// cmux and the GPU, so the planner also caps how many hidden panes keep a
+/// live page, however little their processes measure.
 public struct BrowserHiddenWebViewMemoryBudgetPlanner: Sendable {
     public struct Pane: Equatable, Sendable {
         public let id: UUID
@@ -36,17 +40,20 @@ public struct BrowserHiddenWebViewMemoryBudgetPlanner: Sendable {
     }
 
     public let budgetBytes: UInt64
+    /// Hidden panes that may keep a live page, whatever their processes measure.
+    public let maximumLiveHiddenPanes: Int
 
-    public init(budgetBytes: UInt64) {
+    public init(budgetBytes: UInt64, maximumLiveHiddenPanes: Int = .max) {
         self.budgetBytes = budgetBytes
+        self.maximumLiveHiddenPanes = max(0, maximumLiveHiddenPanes)
     }
 
-    public init(budgetMB: Int) {
+    public init(budgetMB: Int, maximumLiveHiddenPanes: Int = .max) {
         let megabytes = max(0, budgetMB)
         let budgetBytes = megabytes > Int.max / 1_048_576
             ? UInt64.max
             : UInt64(megabytes) * 1_048_576
-        self.init(budgetBytes: budgetBytes)
+        self.init(budgetBytes: budgetBytes, maximumLiveHiddenPanes: maximumLiveHiddenPanes)
     }
 
     /// - Parameter footprintBytes: The physical footprint of a process, or
@@ -84,6 +91,33 @@ public struct BrowserHiddenWebViewMemoryBudgetPlanner: Sendable {
             guard remainingBytes > budgetBytes else { break }
             panesToDiscard += process.paneIDs
             remainingBytes -= footprints[process.processID] ?? 0
+        }
+
+        // Past the cap, discard the panes hidden longest one at a time. This
+        // includes panes sharing a visible pane's process, which the budget
+        // never sees, since each discard still frees that page's tiles.
+        let budgetDiscards = Set(panesToDiscard)
+        let liveHiddenPanes = panes.filter { pane in
+            !pane.isVisible && pane.processID != nil && !budgetDiscards.contains(pane.id)
+        }
+        let excess = liveHiddenPanes.count - maximumLiveHiddenPanes
+        if excess > 0 {
+            let capDiscards = liveHiddenPanes
+                .filter(\.isEvictable)
+                .sorted {
+                    ($0.hiddenAt ?? .distantFuture, $0.id.uuidString)
+                        < ($1.hiddenAt ?? .distantFuture, $1.id.uuidString)
+                }
+                .prefix(excess)
+                .map(\.id)
+            panesToDiscard += capDiscards
+            // A hidden process frees its memory once all of its panes go.
+            let discarded = Set(panesToDiscard)
+            for (processID, panes) in hiddenPanesByProcess
+            where panes.contains(where: { capDiscards.contains($0.id) })
+                && panes.allSatisfy({ discarded.contains($0.id) }) {
+                remainingBytes -= footprints[processID] ?? 0
+            }
         }
         return Plan(
             hiddenFootprintBytes: hiddenFootprintBytes,

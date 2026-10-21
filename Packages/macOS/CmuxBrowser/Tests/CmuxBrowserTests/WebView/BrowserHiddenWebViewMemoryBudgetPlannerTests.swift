@@ -94,6 +94,62 @@ struct BrowserHiddenWebViewMemoryBudgetPlannerTests {
         #expect(plan.panesToDiscard == [measured.id])
     }
 
+    @Test("Past the live pane cap, the panes hidden longest go even when their processes measure little")
+    func capsLiveHiddenPanesUnderTheBudget() {
+        let oldest = hidden(processID: 1, minutesAgo: 50)
+        let older = hidden(processID: 2, minutesAgo: 40)
+        let recent = hidden(processID: 3, minutesAgo: 20)
+        let newest = hidden(processID: 4, minutesAgo: 10)
+
+        let plan = BrowserHiddenWebViewMemoryBudgetPlanner(budgetMB: 2048, maximumLiveHiddenPanes: 2)
+            .plan(panes: [newest, recent, oldest, older]) { _ in 50 * Self.megabyte }
+
+        #expect(plan.panesToDiscard == [oldest.id, older.id])
+        #expect(plan.remainingHiddenFootprintBytes == 100 * Self.megabyte)
+    }
+
+    @Test("The cap counts hidden panes that share a visible pane's process, one pane at a time")
+    func capReachesPanesSharingAVisibleProcess() {
+        // Agent Chat panes all load from one sidecar, so they can share a
+        // process with the chat on screen and the budget never measures them.
+        let visible = Pane(id: UUID(), processID: 1, isVisible: true, hiddenAt: nil, isEvictable: false)
+        let sharedOld = hidden(processID: 1, minutesAgo: 60)
+        let sharedMiddle = hidden(processID: 1, minutesAgo: 30)
+        let sharedNew = hidden(processID: 1, minutesAgo: 5)
+
+        let plan = BrowserHiddenWebViewMemoryBudgetPlanner(budgetMB: 2048, maximumLiveHiddenPanes: 1)
+            .plan(panes: [visible, sharedNew, sharedOld, sharedMiddle]) { _ in 400 * Self.megabyte }
+
+        #expect(plan.hiddenFootprintBytes == 0)
+        #expect(plan.panesToDiscard == [sharedOld.id, sharedMiddle.id])
+    }
+
+    @Test("The cap skips panes that may not be discarded and those already without a page")
+    func capSkipsBlockedAndPagelessPanes() {
+        let blocked = hidden(processID: 1, minutesAgo: 60, isEvictable: false)
+        let pageless = Pane(id: UUID(), processID: nil, isVisible: false, hiddenAt: now, isEvictable: true)
+        let older = hidden(processID: 2, minutesAgo: 30)
+        let newer = hidden(processID: 3, minutesAgo: 10)
+
+        let plan = BrowserHiddenWebViewMemoryBudgetPlanner(budgetMB: 2048, maximumLiveHiddenPanes: 2)
+            .plan(panes: [blocked, pageless, older, newer]) { _ in 50 * Self.megabyte }
+
+        #expect(plan.panesToDiscard == [older.id])
+    }
+
+    @Test("Panes the budget already discards don't count toward the cap")
+    func budgetDiscardsAreNotCountedTwice() {
+        let oldest = hidden(processID: 1, minutesAgo: 50)
+        let middle = hidden(processID: 2, minutesAgo: 30)
+        let newest = hidden(processID: 3, minutesAgo: 10)
+
+        let plan = BrowserHiddenWebViewMemoryBudgetPlanner(budgetMB: 1024, maximumLiveHiddenPanes: 2)
+            .plan(panes: [newest, middle, oldest]) { _ in 600 * Self.megabyte }
+
+        #expect(plan.panesToDiscard == [oldest.id, middle.id])
+        #expect(plan.remainingHiddenFootprintBytes == 600 * Self.megabyte)
+    }
+
     private func hidden(processID: Int, minutesAgo: Double, isEvictable: Bool = true) -> Pane {
         Pane(
             id: UUID(),
