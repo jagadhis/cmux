@@ -1,4 +1,5 @@
 import Bonsplit
+import CmuxAgentHome
 import CmuxSidecarChat
 import CmuxWorkspaces
 import Foundation
@@ -135,6 +136,23 @@ extension Workspace {
             )
         }
         return panel
+    }
+
+    /// With native Agent Chat on, restores a saved Agent Home web chat (the
+    /// sidecar's `/s/t3-…` page) as a native chat for the same thread, so
+    /// existing task workspaces switch over on the next launch.
+    ///
+    /// - Returns: The native chat's panel id, or nil when the snapshot isn't a T3 web chat.
+    func restoreWebChatAsNativeAgentChat(_ snapshot: SessionPanelSnapshot, inPane paneId: PaneID) -> UUID? {
+        guard CmuxFeatureFlags.shared.isNativeAgentChatEnabled,
+              let string = snapshot.browser?.urlString,
+              let url = URL(string: string),
+              T3ChatLinks.isChatURL(url),
+              let threadId = T3ChatLinks.linkedThreadId(in: url) ?? T3ChatLinks.threadId(fromChatURL: url),
+              let panel = newNativeAgentChatSurface(inPane: paneId, threadId: threadId, focus: false)
+        else { return nil }
+        applySessionPanelMetadata(snapshot, toPanelId: panel.id)
+        return panel.id
     }
 
     /// Connects native chats to the sidecar this window's config describes.

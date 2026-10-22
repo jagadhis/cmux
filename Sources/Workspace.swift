@@ -2262,6 +2262,7 @@ extension Workspace {
             }
             return terminalPanel.id
         case .browser:
+            if let chatPanelId = restoreWebChatAsNativeAgentChat(snapshot, inPane: paneId) { return chatPanelId }
             if deferBrowserPanelsDuringSessionRestore,
                snapshot.browser != nil,
                !isRemoteTmuxMirror,
