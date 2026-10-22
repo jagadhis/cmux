@@ -1,0 +1,69 @@
+{
+  "blocks": [
+    {
+      "kind": "user",
+      "text": "Why is kernel_task using so much memory?"
+    },
+    {
+      "kind": "thinking",
+      "open": false,
+      "text": "Look at IOSurfaces."
+    },
+    {
+      "detail": "vmmap 32445 | grep IOSurface",
+      "kind": "tool",
+      "name": "Bash",
+      "out": "3513 regions",
+      "status": "ok",
+      "toolId": "t1"
+    },
+    {
+      "kind": "assistant",
+      "open": false,
+      "text": "Hidden chat panes keep their page tiles."
+    },
+    {
+      "kind": "footer",
+      "text": "4m 12s · 18k tokens"
+    }
+  ],
+  "turns": [
+    {
+      "activity": [
+        {
+          "kind": "thinking",
+          "open": false,
+          "text": "Look at IOSurfaces."
+        },
+        {
+          "detail": "vmmap 32445 | grep IOSurface",
+          "kind": "tool",
+          "name": "Bash",
+          "out": "3513 regions",
+          "status": "ok",
+          "toolId": "t1"
+        }
+      ],
+      "assistant": {
+        "kind": "assistant",
+        "open": false,
+        "text": "Hidden chat panes keep their page tiles."
+      },
+      "done": true,
+      "footer": {
+        "kind": "footer",
+        "text": "4m 12s · 18k tokens"
+      },
+      "id": "0:turn-0-Why is kernel_task using",
+      "rows": [
+        "Reasoned",
+        "Searched vmmap 32445 | grep IOSurface"
+      ],
+      "summary": "Searched code and ran 1 command",
+      "user": {
+        "kind": "user",
+        "text": "Why is kernel_task using so much memory?"
+      }
+    }
+  ]
+}

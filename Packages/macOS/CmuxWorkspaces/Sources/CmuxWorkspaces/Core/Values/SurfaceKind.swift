@@ -49,4 +49,6 @@ public struct SurfaceKind: RawRepresentable, Hashable, Sendable {
     public static let accountSignIn = SurfaceKind(rawValue: "accountSignIn")
     /// A transient Cloud VPN setup pane.
     public static let cloudVPNSetup = SurfaceKind(rawValue: "cloudVPNSetup")
+    /// A native Agent Chat pane showing one T3 thread through the agent-chat sidecar.
+    public static let nativeAgentChat = SurfaceKind(rawValue: "nativeAgentChat")
 }

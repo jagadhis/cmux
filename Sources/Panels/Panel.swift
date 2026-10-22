@@ -22,6 +22,7 @@ public enum PanelType: String, Codable, CaseIterable, Sendable {
     case mobilePairing
     case accountSignIn
     case cloudVPNSetup
+    case nativeAgentChat
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

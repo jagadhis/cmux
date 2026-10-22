@@ -1,0 +1,157 @@
+{
+  "blocks": [
+    {
+      "body": "Please look at PR 42",
+      "from": "reviewer",
+      "id": "m1",
+      "kind": "message"
+    },
+    {
+      "kind": "assistant",
+      "open": false,
+      "text": "Looking now."
+    },
+    {
+      "kind": "footer",
+      "text": "12s"
+    },
+    {
+      "images": [
+        {
+          "name": "shot.png",
+          "url": "/api/t3/attachments/img1"
+        }
+      ],
+      "kind": "user",
+      "text": "Résumé the café thread — 東京 notes first, then the rest"
+    },
+    {
+      "body": "Also check CI",
+      "from": "lead",
+      "id": "m2",
+      "kind": "message"
+    },
+    {
+      "kind": "assistant",
+      "open": false,
+      "text": "Both are green."
+    },
+    {
+      "kind": "footer",
+      "text": ""
+    },
+    {
+      "body": "Ship it",
+      "from": "lead",
+      "id": "m3",
+      "kind": "message"
+    },
+    {
+      "detail": "",
+      "kind": "tool",
+      "name": "tool",
+      "status": "running",
+      "toolId": ""
+    },
+    {
+      "detail": "#42",
+      "kind": "tool",
+      "name": "mcp__github__merge_pull_request",
+      "status": "ok",
+      "toolId": "g1"
+    }
+  ],
+  "turns": [
+    {
+      "activity": [],
+      "assistant": {
+        "kind": "assistant",
+        "open": false,
+        "text": "Looking now."
+      },
+      "done": true,
+      "footer": {
+        "kind": "footer",
+        "text": "12s"
+      },
+      "id": "0:turn-0-message-m1",
+      "messages": [
+        {
+          "body": "Please look at PR 42",
+          "from": "reviewer",
+          "id": "m1",
+          "kind": "message"
+        }
+      ],
+      "rows": [],
+      "summary": "No activity"
+    },
+    {
+      "activity": [],
+      "assistant": {
+        "kind": "assistant",
+        "open": false,
+        "text": "Both are green."
+      },
+      "done": true,
+      "footer": {
+        "kind": "footer",
+        "text": ""
+      },
+      "id": "1:turn-1-Résumé the café thread —",
+      "messages": [
+        {
+          "body": "Also check CI",
+          "from": "lead",
+          "id": "m2",
+          "kind": "message"
+        }
+      ],
+      "rows": [],
+      "summary": "No activity",
+      "user": {
+        "images": [
+          {
+            "name": "shot.png",
+            "url": "/api/t3/attachments/img1"
+          }
+        ],
+        "kind": "user",
+        "text": "Résumé the café thread — 東京 notes first, then the rest"
+      }
+    },
+    {
+      "activity": [
+        {
+          "detail": "",
+          "kind": "tool",
+          "name": "tool",
+          "status": "running",
+          "toolId": ""
+        },
+        {
+          "detail": "#42",
+          "kind": "tool",
+          "name": "mcp__github__merge_pull_request",
+          "status": "ok",
+          "toolId": "g1"
+        }
+      ],
+      "done": false,
+      "id": "2:turn-2-message-m3",
+      "messages": [
+        {
+          "body": "Ship it",
+          "from": "lead",
+          "id": "m3",
+          "kind": "message"
+        }
+      ],
+      "rows": [
+        "Ran tool",
+        "Used mcp__github__merge_pull_request #42"
+      ],
+      "summary": "Ran 1 command and used 1 tool"
+    }
+  ]
+}

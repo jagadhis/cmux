@@ -1,0 +1,27 @@
+{
+  "description": "A reply that tools interrupt moves into the activity; plans replace each other within a turn; file lists count revisions; the second turn is still running.",
+  "status": "running",
+  "events": [
+    { "kind": "user", "text": "Fix the hidden pane leak and add tests" },
+    { "kind": "delta", "text": "I'll start with the planner." },
+    { "kind": "plan", "entries": [ { "text": "Read the planner", "status": "in_progress" }, { "text": "Add the cap", "status": "pending" } ] },
+    { "kind": "tool-start", "toolId": "r1", "name": "Read", "detail": "BrowserHiddenWebViewMemoryBudgetPlanner.swift" },
+    { "kind": "tool-end", "toolId": "r1" },
+    { "kind": "tool-start", "toolId": "e1", "name": "Edit", "detail": "BrowserHiddenWebViewDiscardPolicy.swift" },
+    { "kind": "tool-end", "toolId": "e1", "ok": false, "detail": "old_string not found" },
+    { "kind": "plan", "entries": [ { "text": "Read the planner", "status": "completed" }, { "text": "Add the cap", "status": "in_progress", "priority": "high" } ] },
+    { "kind": "files-changed", "files": [ { "path": "Planner.swift", "adds": 40, "dels": 3, "status": "modified" } ] },
+    { "kind": "tool-start", "toolId": "s1", "name": "exec_command", "detail": "swift test --filter BrowserHiddenWebView" },
+    { "kind": "tool-end", "toolId": "s1", "ok": true },
+    { "kind": "files-changed", "files": [ { "path": "Planner.swift", "adds": 40, "dels": 3, "status": "modified" }, { "path": "PlannerTests.swift", "adds": 72, "dels": 0, "status": "added" } ] },
+    { "kind": "assistant", "text": "Done: the cap is in and 37 tests pass." },
+    { "kind": "done" },
+    { "kind": "user", "text": "Now build cmux Home" },
+    { "kind": "plan", "entries": [ { "text": "Build", "status": "in_progress" } ] },
+    { "kind": "html-render", "artifact": { "id": "a1", "url": "/api/t3/attachments/a1", "title": "Build report", "height": 320, "heights": [[360, 480], [728, 320]] } },
+    { "kind": "tool-start", "toolId": "b1", "name": "Bash", "detail": "./scripts/reloads.sh --name \"cmux Home\"" },
+    { "kind": "status", "text": "(transcript truncated: older events dropped)" },
+    { "kind": "error", "message": "Rust target missing", "prompt": "retry" },
+    { "kind": "delta", "text": "Retrying with rustup" }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "blocks": [
+    {
+      "kind": "status",
+      "text": "Connected to T3"
+    },
+    {
+      "kind": "thinking",
+      "open": false,
+      "text": "warming up"
+    },
+    {
+      "kind": "user",
+      "text": ""
+    },
+    {
+      "kind": "assistant",
+      "open": false,
+      "text": "partial"
+    },
+    {
+      "kind": "thinking",
+      "open": false,
+      "text": "more thought"
+    },
+    {
+      "kind": "assistant",
+      "open": true,
+      "text": "second part"
+    }
+  ],
+  "turns": [
+    {
+      "activity": [
+        {
+          "kind": "status",
+          "text": "Connected to T3"
+        },
+        {
+          "kind": "thinking",
+          "open": false,
+          "text": "warming up"
+        }
+      ],
+      "done": true,
+      "id": "0:turn-0-prelude",
+      "rows": [
+        "Connected to T3",
+        "Reasoned"
+      ],
+      "summary": "Processed 2 events"
+    },
+    {
+      "activity": [
+        {
+          "kind": "assistant",
+          "open": false,
+          "text": "partial"
+        },
+        {
+          "kind": "thinking",
+          "open": false,
+          "text": "more thought"
+        }
+      ],
+      "assistant": {
+        "kind": "assistant",
+        "open": true,
+        "text": "second part"
+      },
+      "done": false,
+      "id": "1:turn-1-",
+      "rows": [
+        "Assistant",
+        "Reasoned"
+      ],
+      "summary": "Processed 1 event",
+      "user": {
+        "kind": "user",
+        "text": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Events before any prompt form a prelude turn; an empty user prompt still starts a turn; an idle session marks unfinished turns done.",
+  "status": "idle",
+  "events": [
+    { "kind": "status", "text": "Connected to T3" },
+    { "kind": "thinking", "text": "warming up" },
+    { "kind": "user", "text": "" },
+    { "kind": "delta", "text": "partial" },
+    { "kind": "thinking", "text": "more thought" },
+    { "kind": "delta", "text": "second part" }
+  ]
+}

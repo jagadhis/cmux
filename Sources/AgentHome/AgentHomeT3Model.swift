@@ -449,6 +449,21 @@ final class AgentHomeT3Model {
 
     /// Puts the thread's chat to the left of the workspace's terminal.
     private func addChat(toWorkspace workspaceId: UUID, threadId: String, tabManager: TabManager) async {
+        if CmuxFeatureFlags.shared.isNativeAgentChatEnabled {
+            guard let workspace = tabManager.tabs.first(where: { $0.id == workspaceId }),
+                  let terminalId = workspace.focusedPanelId ?? workspace.panels.keys.first
+            else { NSSound.beep(); return }
+            let chat = workspace.newNativeAgentChatSplit(
+                from: terminalId,
+                threadId: threadId,
+                orientation: .horizontal,
+                insertFirst: true,
+                focus: true,
+                initialDividerPosition: 0.62
+            )
+            chatPanelIds[workspaceId] = chat?.id
+            return
+        }
         guard let url = await chatURL(threadId: threadId, workspaceId: workspaceId, tabManager: tabManager),
               let workspace = tabManager.tabs.first(where: { $0.id == workspaceId }),
               let terminalId = workspace.focusedPanelId ?? workspace.panels.keys.first
@@ -468,6 +483,10 @@ final class AgentHomeT3Model {
 
     /// Points the workspace's chat at another thread in its task.
     private func navigateChat(inWorkspace workspaceId: UUID, toThread threadId: String, tabManager: TabManager) async {
+        if let workspace = tabManager.tabs.first(where: { $0.id == workspaceId }), let chat = nativeChatPanel(in: workspace) {
+            chat.show(threadId: threadId)
+            return
+        }
         guard let url = await chatURL(threadId: threadId, workspaceId: workspaceId, tabManager: tabManager),
               let workspace = tabManager.tabs.first(where: { $0.id == workspaceId })
         else { return }
@@ -491,9 +510,17 @@ final class AgentHomeT3Model {
     /// The workspace's chat: the browser showing the sidecar's T3 view. A pull
     /// request opened beside the task is a browser too, so it's told apart by URL.
     func chatPanel(in workspace: Workspace) -> BrowserPanel? {
+        // A native chat is the workspace's chat; any browser beside it is something else, like a pull request.
+        if nativeChatPanel(in: workspace) != nil { return nil }
         if let id = chatPanelIds[workspace.id], let chat = workspace.panels[id] as? BrowserPanel { return chat }
         let browsers = workspace.panels.values.compactMap { $0 as? BrowserPanel }
         return browsers.first { T3ChatLinks.isChatURL($0.currentURL) } ?? (browsers.count == 1 ? browsers.first : nil)
+    }
+
+    /// The workspace's native chat, when it has one instead of the sidecar page.
+    func nativeChatPanel(in workspace: Workspace) -> NativeAgentChatPanel? {
+        if let id = chatPanelIds[workspace.id], let chat = workspace.panels[id] as? NativeAgentChatPanel { return chat }
+        return workspace.panels.values.lazy.compactMap { $0 as? NativeAgentChatPanel }.first
     }
 
     // MARK: - Thread links in chats

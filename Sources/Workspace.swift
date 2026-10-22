@@ -612,6 +612,7 @@ extension Workspace {
         let projectSnapshot: SessionProjectPanelSnapshot?; var workspaceTodoSnapshot: SessionWorkspaceTodoPanelSnapshot? = nil
         var coderouterGuideSnapshot: SessionCoderouterGuidePanelSnapshot? = nil
         var notificationsPanelSnapshot: SessionNotificationsPanelSnapshot? = nil
+        var nativeAgentChatSnapshot: SessionNativeAgentChatPanelSnapshot? = nil
         switch panel.panelType {
         case .terminal:
             guard let terminalPanel = panel as? TerminalPanel else { return nil }
@@ -840,6 +841,11 @@ extension Workspace {
             return nil
         case .cloudVPNSetup:
             return nil
+        case .nativeAgentChat:
+            guard let chatPanel = panel as? NativeAgentChatPanel else { return nil }
+            terminalSnapshot = nil; browserSnapshot = nil; markdownSnapshot = nil; filePreviewSnapshot = nil
+            rightSidebarToolSnapshot = nil; agentSessionSnapshot = nil; projectSnapshot = nil
+            nativeAgentChatSnapshot = SessionNativeAgentChatPanelSnapshot(threadId: chatPanel.threadId)
         }
         return SessionPanelSnapshot(
             id: panelId,
@@ -871,7 +877,8 @@ extension Workspace {
             project: projectSnapshot,
             workspaceTodo: workspaceTodoSnapshot,
             coderouterGuide: coderouterGuideSnapshot,
-            notificationsPanel: notificationsPanelSnapshot
+            notificationsPanel: notificationsPanelSnapshot,
+            nativeAgentChat: nativeAgentChatSnapshot
         )
     }
     private func closedPanelHistoryEntry(panelId: UUID, tabId: TabID, pane: PaneID) -> ClosedPanelHistoryEntry? {
@@ -2389,6 +2396,11 @@ extension Workspace {
             return nil
         case .cloudVPNSetup:
             return nil
+        case .nativeAgentChat:
+            guard let threadId = snapshot.nativeAgentChat?.threadId,
+                  let chatPanel = newNativeAgentChatSurface(inPane: paneId, threadId: threadId, focus: false) else { return nil }
+            applySessionPanelMetadata(snapshot, toPanelId: chatPanel.id)
+            return chatPanel.id
         }
     }
     func applySessionPanelMetadata(_ snapshot: SessionPanelSnapshot, toPanelId panelId: UUID) {

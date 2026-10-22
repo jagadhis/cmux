@@ -5140,5 +5140,22 @@
         ]
       }
     }
+  },
+  "nativeAgentChat.tab.title": {
+    "source": "Chat",
+    "identityLocales": {
+      "de": {
+        "reason": "Chat is the standard German noun for a chat conversation. The translated German entry is still required.",
+        "values": [
+          "Chat"
+        ]
+      },
+      "es": {
+        "reason": "Chat is the standard Spanish noun for a chat conversation. The translated Spanish entry is still required.",
+        "values": [
+          "Chat"
+        ]
+      }
+    }
   }
 }

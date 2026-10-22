@@ -1,0 +1,309 @@
+{
+  "blocks": [
+    {
+      "kind": "user",
+      "text": "Fix the hidden pane leak and add tests"
+    },
+    {
+      "kind": "assistant",
+      "open": false,
+      "text": "I'll start with the planner."
+    },
+    {
+      "entries": [
+        {
+          "status": "completed",
+          "text": "Read the planner"
+        },
+        {
+          "priority": "high",
+          "status": "in_progress",
+          "text": "Add the cap"
+        }
+      ],
+      "kind": "plan"
+    },
+    {
+      "detail": "BrowserHiddenWebViewMemoryBudgetPlanner.swift",
+      "kind": "tool",
+      "name": "Read",
+      "status": "ok",
+      "toolId": "r1"
+    },
+    {
+      "detail": "BrowserHiddenWebViewDiscardPolicy.swift",
+      "kind": "tool",
+      "name": "Edit",
+      "out": "old_string not found",
+      "status": "fail",
+      "toolId": "e1"
+    },
+    {
+      "files": [
+        {
+          "adds": 40,
+          "dels": 3,
+          "path": "Planner.swift",
+          "status": "modified"
+        }
+      ],
+      "kind": "files",
+      "revision": "1"
+    },
+    {
+      "detail": "swift test --filter BrowserHiddenWebView",
+      "kind": "tool",
+      "name": "exec_command",
+      "status": "ok",
+      "toolId": "s1"
+    },
+    {
+      "files": [
+        {
+          "adds": 40,
+          "dels": 3,
+          "path": "Planner.swift",
+          "status": "modified"
+        },
+        {
+          "adds": 72,
+          "dels": 0,
+          "path": "PlannerTests.swift",
+          "status": "added"
+        }
+      ],
+      "kind": "files",
+      "revision": "2"
+    },
+    {
+      "kind": "assistant",
+      "open": false,
+      "text": "Done: the cap is in and 37 tests pass."
+    },
+    {
+      "kind": "footer",
+      "text": ""
+    },
+    {
+      "kind": "user",
+      "text": "Now build cmux Home"
+    },
+    {
+      "entries": [
+        {
+          "status": "in_progress",
+          "text": "Build"
+        }
+      ],
+      "kind": "plan"
+    },
+    {
+      "artifact": {
+        "height": 320,
+        "heights": [
+          [
+            360,
+            480
+          ],
+          [
+            728,
+            320
+          ]
+        ],
+        "id": "a1",
+        "title": "Build report",
+        "url": "/api/t3/attachments/a1"
+      },
+      "kind": "html"
+    },
+    {
+      "detail": "./scripts/reloads.sh --name \"cmux Home\"",
+      "kind": "tool",
+      "name": "Bash",
+      "status": "running",
+      "toolId": "b1"
+    },
+    {
+      "kind": "status",
+      "text": "(transcript truncated: older events dropped)"
+    },
+    {
+      "kind": "error",
+      "text": "Rust target missing"
+    },
+    {
+      "kind": "assistant",
+      "open": true,
+      "text": "Retrying with rustup"
+    }
+  ],
+  "turns": [
+    {
+      "activity": [
+        {
+          "kind": "assistant",
+          "open": false,
+          "text": "I'll start with the planner."
+        },
+        {
+          "entries": [
+            {
+              "status": "completed",
+              "text": "Read the planner"
+            },
+            {
+              "priority": "high",
+              "status": "in_progress",
+              "text": "Add the cap"
+            }
+          ],
+          "kind": "plan"
+        },
+        {
+          "detail": "BrowserHiddenWebViewMemoryBudgetPlanner.swift",
+          "kind": "tool",
+          "name": "Read",
+          "status": "ok",
+          "toolId": "r1"
+        },
+        {
+          "detail": "BrowserHiddenWebViewDiscardPolicy.swift",
+          "kind": "tool",
+          "name": "Edit",
+          "out": "old_string not found",
+          "status": "fail",
+          "toolId": "e1"
+        },
+        {
+          "files": [
+            {
+              "adds": 40,
+              "dels": 3,
+              "path": "Planner.swift",
+              "status": "modified"
+            }
+          ],
+          "kind": "files",
+          "revision": "1"
+        },
+        {
+          "detail": "swift test --filter BrowserHiddenWebView",
+          "kind": "tool",
+          "name": "exec_command",
+          "status": "ok",
+          "toolId": "s1"
+        },
+        {
+          "files": [
+            {
+              "adds": 40,
+              "dels": 3,
+              "path": "Planner.swift",
+              "status": "modified"
+            },
+            {
+              "adds": 72,
+              "dels": 0,
+              "path": "PlannerTests.swift",
+              "status": "added"
+            }
+          ],
+          "kind": "files",
+          "revision": "2"
+        }
+      ],
+      "assistant": {
+        "kind": "assistant",
+        "open": false,
+        "text": "Done: the cap is in and 37 tests pass."
+      },
+      "done": true,
+      "footer": {
+        "kind": "footer",
+        "text": ""
+      },
+      "id": "0:turn-0-Fix the hidden pane leak",
+      "rows": [
+        "Assistant",
+        "Activity",
+        "Read BrowserHiddenWebViewMemoryBudgetPlanner.swift",
+        "Edited BrowserHiddenWebViewDiscardPolicy.swift",
+        "Edited 1 file",
+        "Ran swift test --filter BrowserHiddenWebView",
+        "Edited 2 files"
+      ],
+      "summary": "Edited 4 files, read 1 file, and ran 1 command",
+      "user": {
+        "kind": "user",
+        "text": "Fix the hidden pane leak and add tests"
+      }
+    },
+    {
+      "activity": [
+        {
+          "entries": [
+            {
+              "status": "in_progress",
+              "text": "Build"
+            }
+          ],
+          "kind": "plan"
+        },
+        {
+          "detail": "./scripts/reloads.sh --name \"cmux Home\"",
+          "kind": "tool",
+          "name": "Bash",
+          "status": "running",
+          "toolId": "b1"
+        },
+        {
+          "kind": "status",
+          "text": "(transcript truncated: older events dropped)"
+        },
+        {
+          "kind": "error",
+          "text": "Rust target missing"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact": {
+            "height": 320,
+            "heights": [
+              [
+                360,
+                480
+              ],
+              [
+                728,
+                320
+              ]
+            ],
+            "id": "a1",
+            "title": "Build report",
+            "url": "/api/t3/attachments/a1"
+          },
+          "kind": "html"
+        }
+      ],
+      "assistant": {
+        "kind": "assistant",
+        "open": true,
+        "text": "Retrying with rustup"
+      },
+      "done": false,
+      "id": "1:turn-1-Now build cmux Home",
+      "rows": [
+        "Activity",
+        "Ran ./scripts/reloads.sh --name \"cmux Home\"",
+        "(transcript truncated: older events dropped)",
+        "Error"
+      ],
+      "summary": "Ran 1 command",
+      "user": {
+        "kind": "user",
+        "text": "Now build cmux Home"
+      }
+    }
+  ]
+}

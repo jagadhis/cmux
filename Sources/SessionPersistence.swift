@@ -1779,6 +1779,7 @@ struct SessionPanelSnapshot: Codable, Sendable {
     var workspaceTodo: SessionWorkspaceTodoPanelSnapshot? = nil
     var coderouterGuide: SessionCoderouterGuidePanelSnapshot? = nil
     var notificationsPanel: SessionNotificationsPanelSnapshot? = nil
+    var nativeAgentChat: SessionNativeAgentChatPanelSnapshot? = nil
 }
 extension SessionPanelSnapshot: WorkspaceSessionRemoteRestorePanelSnapshot {}
 

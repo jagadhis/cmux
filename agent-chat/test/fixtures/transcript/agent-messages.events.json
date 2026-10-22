@@ -1,0 +1,20 @@
+{
+  "description": "Agent messages: one before any prompt, one joining a prompt, one after a reply starting a new turn; a running tool keeps the last turn open.",
+  "status": "running",
+  "events": [
+    { "kind": "routing", "phase": "started", "conversationId": "c1", "requestId": "r1", "attempt": 1 },
+    { "kind": "agent-message", "id": "m1", "from": "reviewer", "body": "Please look at PR 42" },
+    { "kind": "assistant", "text": "Looking now." },
+    { "kind": "done", "stats": "12s" },
+    { "kind": "user", "text": "Résumé the café thread — 東京 notes first, then the rest", "images": [ { "url": "/api/t3/attachments/img1", "name": "shot.png" } ] },
+    { "kind": "agent-message", "id": "m2", "from": "lead", "body": "Also check CI" },
+    { "kind": "assistant", "text": "Both are green." },
+    { "kind": "done" },
+    { "kind": "agent-message", "id": "m3", "from": "lead", "body": "Ship it" },
+    { "kind": "tool-start", "toolId": "", "name": "", "detail": "" },
+    { "kind": "tool-start", "toolId": "g1", "name": "mcp__github__merge_pull_request", "detail": "#42" },
+    { "kind": "tool-end", "toolId": "g1", "detail": "" },
+    { "kind": "tool-end", "toolId": "unknown", "ok": true },
+    { "kind": "options", "options": [] }
+  ]
+}

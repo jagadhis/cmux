@@ -47,6 +47,8 @@ extension TerminalController {
             return MobileSurfaceKind(rawValue: "accountSignIn")
         case .cloudVPNSetup:
             return MobileSurfaceKind(rawValue: "cloudVPNSetup")
+        case .nativeAgentChat:
+            return MobileSurfaceKind(rawValue: "nativeAgentChat")
         }
     }
 

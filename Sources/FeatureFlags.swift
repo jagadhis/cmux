@@ -34,6 +34,7 @@ final class CmuxFeatureFlags {
     private static let sidebarAccountButtonDefault = true
 
     private static let agentChatUIDefault = false
+    private static let nativeAgentChatDefault = false
     #if DEBUG
     private nonisolated static let mobileWorkspaceChangesDefault = true
     #else
@@ -279,6 +280,21 @@ final class CmuxFeatureFlags {
         defaultWhenUnavailable: CmuxFeatureFlags.agentChatUIDefault
     )
 
+    // FLAG(key: native-agent-chat-experiment, owner: jagadhis,
+    //      reviewBy: 2027-01-31, defaultWhenUnavailable: false)
+    // jagadhis/cmux fork: Agent Home opens T3 chats in the native
+    // CmuxSidecarChat pane instead of a hidden browser on the sidecar page.
+    // Off until the native chat matches the page; local-first like Agent Chat.
+    static let nativeAgentChatFlag = CmuxFeatureFlagDefinition(
+        key: "native-agent-chat-experiment",
+        title: String(localized: "featureFlags.nativeAgentChat.title", defaultValue: "Native Agent Chat"),
+        flagDescription: String(
+            localized: "featureFlags.nativeAgentChat.description",
+            defaultValue: "Opens Agent Home's T3 chats in a native pane instead of a web page."
+        ),
+        defaultWhenUnavailable: CmuxFeatureFlags.nativeAgentChatDefault
+    )
+
     // FLAG(key: sidebar-workspace-agent-spinner-experiment, owner: lawrencecchen,
     //      reviewBy: 2026-11-16, defaultWhenUnavailable: false)
     // Shows the coding-agent activity spinner in workspace rows. Hidden
@@ -335,6 +351,7 @@ final class CmuxFeatureFlags {
             CmuxFeatureFlags.mobileConnectButtonFlag,
             CmuxFeatureFlags.sidebarAccountButtonFlag,
             CmuxFeatureFlags.agentChatUIFlag,
+            CmuxFeatureFlags.nativeAgentChatFlag,
             CmuxFeatureFlags.sidebarWorkspaceAgentSpinnerFlag,
             CmuxFeatureFlags.computerUseUXFlag,
             CmuxFeatureFlags.simulatorFlag,
@@ -357,6 +374,10 @@ final class CmuxFeatureFlags {
 
     var isAgentChatUIEnabled: Bool {
         effectiveValue(for: Self.agentChatUIFlag)
+    }
+
+    var isNativeAgentChatEnabled: Bool {
+        effectiveValue(for: Self.nativeAgentChatFlag)
     }
 
     var isSidebarAccountButtonEnabled: Bool {

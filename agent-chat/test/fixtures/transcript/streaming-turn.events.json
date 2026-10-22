@@ -1,0 +1,16 @@
+{
+  "description": "One turn: reasoning and reply stream in pieces, a command runs, the turn ends.",
+  "status": "idle",
+  "events": [
+    { "kind": "meta", "model": "claude-opus-5-5" },
+    { "kind": "user", "text": "Why is kernel_task using so much memory?" },
+    { "kind": "thinking", "text": "Look at " },
+    { "kind": "thinking", "text": "IOSurfaces." },
+    { "kind": "tool-start", "toolId": "t1", "name": "Bash", "detail": "vmmap 32445 | grep IOSurface" },
+    { "kind": "tool-end", "toolId": "t1", "ok": true, "detail": "3513 regions" },
+    { "kind": "delta", "text": "Hidden chat panes " },
+    { "kind": "delta", "text": "keep their " },
+    { "kind": "delta", "text": "page tiles." },
+    { "kind": "done", "stats": "4m 12s · 18k tokens" }
+  ]
+}

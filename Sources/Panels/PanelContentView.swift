@@ -194,6 +194,14 @@ struct PanelContentView: View {
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+        case .nativeAgentChat:
+            if let nativeAgentChatPanel = panel as? NativeAgentChatPanel {
+                NativeAgentChatPanelView(
+                    panel: nativeAgentChatPanel,
+                    isFocused: isFocused,
+                    onRequestPanelFocus: onRequestPanelFocus
+                )
+            }
         case .workspaceTodo:
             if let workspaceTodoPanel = panel as? WorkspaceTodoPanel {
                 WorkspaceTodoPanelView(
@@ -264,7 +272,7 @@ struct PanelContentView: View {
     private var shouldInstallPaneDropTarget: Bool {
         guard isVisibleInUI else { return false }
         switch panel.panelType {
-        case .markdown, .filePreview, .rightSidebarTool, .customSidebar, .simulator, .agentSession, .project, .extensionBrowser, .workspaceTodo, .coderouterGuide, .notifications, .cloudVMLoading, .mobilePairing, .accountSignIn, .cloudVPNSetup:
+        case .markdown, .filePreview, .rightSidebarTool, .customSidebar, .simulator, .agentSession, .project, .extensionBrowser, .workspaceTodo, .coderouterGuide, .notifications, .cloudVMLoading, .mobilePairing, .accountSignIn, .cloudVPNSetup, .nativeAgentChat:
             return true
         case .terminal, .browser:
             return false

@@ -1633,6 +1633,10 @@
 		C0DE4A000000000000000001 /* CmuxSidebarProviderKit in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE4A000000000000000002 /* CmuxSidebarProviderKit */; };
 		C0DE4A000000000000000005 /* CmuxSidebarProviderKit in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE4A000000000000000004 /* CmuxSidebarProviderKit */; };
 		C5A1FED200000000000000E5 /* CmuxSidebarRemoteRender in Frameworks */ = {isa = PBXBuildFile; productRef = C5A1FED200000000000000E6 /* CmuxSidebarRemoteRender */; };
+		A6E0A1E00000000000000003 /* CmuxSidecarChat in Frameworks */ = {isa = PBXBuildFile; productRef = A6E0A1E00000000000000002 /* CmuxSidecarChat */; };
+		A6E0A1E00000000000000004 /* CmuxSidecarChat in Frameworks */ = {isa = PBXBuildFile; productRef = A6E0A1E00000000000000002 /* CmuxSidecarChat */; };
+		A6E0A2E00000000000000003 /* CmuxSidecarChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = A6E0A2E00000000000000002 /* CmuxSidecarChatUI */; };
+		A6E0A2E00000000000000004 /* CmuxSidecarChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = A6E0A2E00000000000000002 /* CmuxSidecarChatUI */; };
 		C51A700000000000000000A3 /* CmuxSimulator in Frameworks */ = {isa = PBXBuildFile; productRef = C51A700000000000000000A2 /* CmuxSimulator */; };
 		C51A700000000000000000A5 /* CmuxSimulator in Frameworks */ = {isa = PBXBuildFile; productRef = C51A700000000000000000A2 /* CmuxSimulator */; };
 		799F1BEF876006EEB8CD5757 /* CmuxSimulatorStreamKit in Frameworks */ = {isa = PBXBuildFile; productRef = EFB18E3B3099DFE2ECA57571 /* CmuxSimulatorStreamKit */; };
@@ -2771,6 +2775,9 @@
 		C1ADE10004A1B2C3D4E5F719 /* muse in Copy CLI */ = {isa = PBXBuildFile; fileRef = C1ADE10003A1B2C3D4E5F719 /* muse */; };
 		2A292E6305A503C02973DB82 /* MuseVaultRegistrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA4CD7C689E9A08DB5112238 /* MuseVaultRegistrationTests.swift */; };
 		E05E36509344691CA085F0CC /* NarrowWindowSidePanelFitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C6C5413708B2C95D6C1CC3 /* NarrowWindowSidePanelFitTests.swift */; };
+		D1CFF80C6E7A15159DC80751 /* NativeAgentChatEndpointResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E88234AC6FBA853AB71E44 /* NativeAgentChatEndpointResolver.swift */; };
+		890804361118FBE413F7FE0C /* NativeAgentChatPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80789BB366DCFB3B149D6BBD /* NativeAgentChatPanel.swift */; };
+		9A05B223B7EDC0989FC158B9 /* NativeAgentChatPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4958261C2DE0A5D330AB70F /* NativeAgentChatPanelView.swift */; };
 		596100000000000000000003 /* NativeNotificationDeliveryHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 596100000000000000000004 /* NativeNotificationDeliveryHooks.swift */; };
 		596100000000000000000001 /* NativeNotificationFallbackCommandTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 596100000000000000000002 /* NativeNotificationFallbackCommandTests.swift */; };
 		A6AC72030000000000000001 /* NativeSpinner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6AC72030000000000000002 /* NativeSpinner.swift */; };
@@ -3338,6 +3345,7 @@
 		850000000000000000000002 /* SessionIndexTableViewportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 850000000000000000000001 /* SessionIndexTableViewportTests.swift */; };
 		FE003102 /* SessionIndexView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE003002 /* SessionIndexView.swift */; };
 		8A3392FE64E0605D942213D1 /* SessionIndexViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42D69572C8D276745E502B94 /* SessionIndexViewTests.swift */; };
+		7BFCF3372DD8A15B4A245182 /* SessionNativeAgentChatPanelSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B36A8EDA564DD8B4C3F7587B /* SessionNativeAgentChatPanelSnapshot.swift */; };
 		A5F10000000000000000000F /* SessionNotificationSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F100000000000000000010 /* SessionNotificationSnapshot.swift */; };
 		A12980000000000000000001 /* SessionPanelSnapshot+TerminalTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12980000000000000000002 /* SessionPanelSnapshot+TerminalTitle.swift */; };
 		0A1208090000000000000001 /* SessionPersistedVaultAgentRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A1208090000000000000002 /* SessionPersistedVaultAgentRegistration.swift */; };
@@ -4502,6 +4510,7 @@
 		C0DE12746000000000000007 /* Workspace+ManualPullRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE12746000000000000008 /* Workspace+ManualPullRequest.swift */; };
 				B11D00000000000000000003 /* Workspace+MobileAgentStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11D00000000000000000004 /* Workspace+MobileAgentStatus.swift */; };
 		9504A0010000000000000001 /* Workspace+MovingTabSplit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9504A0010000000000000002 /* Workspace+MovingTabSplit.swift */; };
+		E79AACB55B2129EC3EF1E115 /* Workspace+NativeAgentChatPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FF22931C0E9E4CBAFEE564E /* Workspace+NativeAgentChatPane.swift */; };
 		8B45A4329C234E6FB261E635 /* Workspace+NotificationsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 688C3F45DAA548B3B57DE780 /* Workspace+NotificationsPane.swift */; };
 		1828BDC4C9B442F8A327FBFA /* Workspace+PanelCustomTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DA836A743294BF0A7154177 /* Workspace+PanelCustomTitle.swift */; };
 		C3744E010000000000000001 /* Workspace+PanelLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3744E020000000000000001 /* Workspace+PanelLifecycle.swift */; };
@@ -7418,6 +7427,9 @@
 		C1ADE10003A1B2C3D4E5F719 /* muse */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = Resources/bin/muse; sourceTree = SOURCE_ROOT; };
 		FA4CD7C689E9A08DB5112238 /* MuseVaultRegistrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MuseVaultRegistrationTests.swift"; sourceTree = "<group>"; };
 		D0C6C5413708B2C95D6C1CC3 /* NarrowWindowSidePanelFitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NarrowWindowSidePanelFitTests.swift"; sourceTree = "<group>"; };
+		36E88234AC6FBA853AB71E44 /* NativeAgentChatEndpointResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentHome/NativeAgentChatEndpointResolver.swift; sourceTree = "<group>"; };
+		80789BB366DCFB3B149D6BBD /* NativeAgentChatPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels/NativeAgentChatPanel.swift; sourceTree = "<group>"; };
+		F4958261C2DE0A5D330AB70F /* NativeAgentChatPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels/NativeAgentChatPanelView.swift; sourceTree = "<group>"; };
 		596100000000000000000004 /* NativeNotificationDeliveryHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeNotificationDeliveryHooks.swift; sourceTree = "<group>"; };
 		596100000000000000000002 /* NativeNotificationFallbackCommandTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeNotificationFallbackCommandTests.swift; sourceTree = "<group>"; };
 		A6AC72030000000000000002 /* NativeSpinner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeSpinner.swift; sourceTree = "<group>"; };
@@ -7976,6 +7988,7 @@
 		850000000000000000000001 /* SessionIndexTableViewportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionIndexTableViewportTests.swift; sourceTree = "<group>"; };
 		FE003002 /* SessionIndexView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionIndexView.swift; sourceTree = "<group>"; };
 		42D69572C8D276745E502B94 /* SessionIndexViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionIndexViewTests.swift; sourceTree = "<group>"; };
+		B36A8EDA564DD8B4C3F7587B /* SessionNativeAgentChatPanelSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionNativeAgentChatPanelSnapshot.swift; sourceTree = "<group>"; };
 		A5F100000000000000000010 /* SessionNotificationSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionNotificationSnapshot.swift; sourceTree = "<group>"; };
 		A12980000000000000000002 /* SessionPanelSnapshot+TerminalTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SessionPanelSnapshot+TerminalTitle.swift"; sourceTree = "<group>"; };
 		0A1208090000000000000002 /* SessionPersistedVaultAgentRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionPersistedVaultAgentRegistration.swift; sourceTree = "<group>"; };
@@ -9128,6 +9141,7 @@
 		C0DE12746000000000000008 /* Workspace+ManualPullRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Workspace+ManualPullRequest.swift"; sourceTree = "<group>"; };
 				B11D00000000000000000004 /* Workspace+MobileAgentStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Workspace+MobileAgentStatus.swift"; sourceTree = "<group>"; };
 		9504A0010000000000000002 /* Workspace+MovingTabSplit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Workspace+MovingTabSplit.swift"; sourceTree = "<group>"; };
+		6FF22931C0E9E4CBAFEE564E /* Workspace+NativeAgentChatPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Workspace+NativeAgentChatPane.swift"; sourceTree = "<group>"; };
 		688C3F45DAA548B3B57DE780 /* Workspace+NotificationsPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Workspace+NotificationsPane.swift"; sourceTree = "<group>"; };
 		1DA836A743294BF0A7154177 /* Workspace+PanelCustomTitle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "Workspace+PanelCustomTitle.swift"; sourceTree = "<group>"; };
 		C3744E020000000000000001 /* Workspace+PanelLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Workspace+PanelLifecycle.swift"; sourceTree = "<group>"; };
@@ -9429,6 +9443,8 @@
 				C5A1FED200000000000000E1 /* CmuxSidebarInterpreterClient in Frameworks */,
 				C0DE4A000000000000000001 /* CmuxSidebarProviderKit in Frameworks */,
 				C5A1FED200000000000000E5 /* CmuxSidebarRemoteRender in Frameworks */,
+				A6E0A1E00000000000000003 /* CmuxSidecarChat in Frameworks */,
+				A6E0A2E00000000000000003 /* CmuxSidecarChatUI in Frameworks */,
 				C51A700000000000000000A3 /* CmuxSimulator in Frameworks */,
 				799F1BEF876006EEB8CD5757 /* CmuxSimulatorStreamKit in Frameworks */,
 				C51A700000000000000000B3 /* CmuxSimulatorUI in Frameworks */,
@@ -9539,6 +9555,8 @@
 				F0C0A1000000000000000004 /* CmuxPhonePush in Frameworks */,
 				CA9A10000000000000000004 /* CmuxProductAnalytics in Frameworks */,
 				C0DE4A000000000000000005 /* CmuxSidebarProviderKit in Frameworks */,
+				A6E0A1E00000000000000004 /* CmuxSidecarChat in Frameworks */,
+				A6E0A2E00000000000000004 /* CmuxSidecarChatUI in Frameworks */,
 				D96970000000000000000003 /* CmuxSudoBroker in Frameworks */,
 				D96970000000000000000005 /* CmuxSudoBrokerUI in Frameworks */,
 				5CA7A1060000000000000004 /* CmuxSurfaceCatalogModel in Frameworks */,
@@ -12567,6 +12585,11 @@
 				1F83AFF34C4E6EB497FF288E /* AgentHomeUsageSpendPieces.swift */,
 				1CB58E3E4AD9FEB26A6E373A /* AgentHomeUsageStyle.swift */,
 				9315A71CC08C46F4C8B4B59C /* FlowRow.swift */,
+				36E88234AC6FBA853AB71E44 /* NativeAgentChatEndpointResolver.swift */,
+				80789BB366DCFB3B149D6BBD /* NativeAgentChatPanel.swift */,
+				F4958261C2DE0A5D330AB70F /* NativeAgentChatPanelView.swift */,
+				B36A8EDA564DD8B4C3F7587B /* SessionNativeAgentChatPanelSnapshot.swift */,
+				6FF22931C0E9E4CBAFEE564E /* Workspace+NativeAgentChatPane.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -14371,6 +14394,8 @@
 				CC0033E15A1B2C3D4E5F0011 /* CmuxDiffComments */,
 				4E2D7E500000000000000002 /* CmuxHerdrResume */,
 				A6E0A0E00000000000000002 /* CmuxAgentHome */,
+				A6E0A1E00000000000000002 /* CmuxSidecarChat */,
+				A6E0A2E00000000000000002 /* CmuxSidecarChatUI */,
 				CD0CFE5200000000CD0CFE52 /* CmuxSettings */,
 				CFF12E0000000000000000A2 /* CmuxTestSupport */,
 				CD0CFE5500000000CD0CFE55 /* CmuxSettingsUI */,
@@ -14532,6 +14557,8 @@
 				CC0033E15A1B2C3D4E5F0011 /* CmuxDiffComments */,
 				4E2D7E500000000000000002 /* CmuxHerdrResume */,
 				A6E0A0E00000000000000002 /* CmuxAgentHome */,
+				A6E0A1E00000000000000002 /* CmuxSidecarChat */,
+				A6E0A2E00000000000000002 /* CmuxSidecarChatUI */,
 				AC4A6E7C4A700001AC4A0004 /* CmuxAgentChat */,
 				D0F3A0000000000000000002 /* CmuxCloudImagePaste */,
 				C4B1E0000000000000000002 /* CmuxMobileHost */,
@@ -14630,6 +14657,8 @@
 				CC0033E15A1B2C3D4E5F0010 /* XCLocalSwiftPackageReference "CmuxDiffComments" */,
 				4E2D7E500000000000000001 /* XCLocalSwiftPackageReference "CmuxHerdrResume" */,
 				A6E0A0E00000000000000001 /* XCLocalSwiftPackageReference "CmuxAgentHome" */,
+				A6E0A1E00000000000000001 /* XCLocalSwiftPackageReference "CmuxSidecarChat" */,
+				A6E0A2E00000000000000001 /* XCLocalSwiftPackageReference "CmuxSidecarChatUI" */,
 				CA52A004CA52A004CA52A004 /* XCLocalSwiftPackageReference "CmuxCanvas" */,
 				CA53A004CA53A004CA53A004 /* XCLocalSwiftPackageReference "CmuxCanvasUI" */,
 				C5A1FED000000000000000C4 /* XCLocalSwiftPackageReference "CmuxSwiftRender" */,
@@ -16446,6 +16475,9 @@
 				00C3AA443F6DA8D94E28CE17 /* MobileWorkspaceListObserver.swift in Sources */,
 				D75280030000000000000001 /* MobileWorkspaceObserverSignposts.swift in Sources */,
 				238F7F4A1651DD3FFA9B3C1E /* ModeBarLabelEdgeFade.swift in Sources */,
+				D1CFF80C6E7A15159DC80751 /* NativeAgentChatEndpointResolver.swift in Sources */,
+				890804361118FBE413F7FE0C /* NativeAgentChatPanel.swift in Sources */,
+				9A05B223B7EDC0989FC158B9 /* NativeAgentChatPanelView.swift in Sources */,
 				596100000000000000000003 /* NativeNotificationDeliveryHooks.swift in Sources */,
 					A6AC72030000000000000001 /* NativeSpinner.swift in Sources */,
 				A1002000000000000000000F /* NativeTextSurfaceSelectionReader.swift in Sources */,
@@ -16804,6 +16836,7 @@
 				850000000000000000000025 /* SessionIndexTableRowID.swift in Sources */,
 				850000000000000000000026 /* SessionIndexTableView.swift in Sources */,
 				FE003102 /* SessionIndexView.swift in Sources */,
+				7BFCF3372DD8A15B4A245182 /* SessionNativeAgentChatPanelSnapshot.swift in Sources */,
 		A5F10000000000000000000F /* SessionNotificationSnapshot.swift in Sources */,
 				A12980000000000000000001 /* SessionPanelSnapshot+TerminalTitle.swift in Sources */,
 				0A1208090000000000000001 /* SessionPersistedVaultAgentRegistration.swift in Sources */,
@@ -17639,6 +17672,7 @@
 				C0DE12746000000000000007 /* Workspace+ManualPullRequest.swift in Sources */,
 				B11D00000000000000000003 /* Workspace+MobileAgentStatus.swift in Sources */,
 				9504A0010000000000000001 /* Workspace+MovingTabSplit.swift in Sources */,
+				E79AACB55B2129EC3EF1E115 /* Workspace+NativeAgentChatPane.swift in Sources */,
 				8B45A4329C234E6FB261E635 /* Workspace+NotificationsPane.swift in Sources */,
 				1828BDC4C9B442F8A327FBFA /* Workspace+PanelCustomTitle.swift in Sources */,
 				C3744E010000000000000001 /* Workspace+PanelLifecycle.swift in Sources */,
@@ -20162,6 +20196,14 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/macOS/CmuxAgentHome;
 		};
+		A6E0A2E00000000000000001 /* XCLocalSwiftPackageReference "CmuxSidecarChatUI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/macOS/CmuxSidecarChatUI;
+		};
+		A6E0A1E00000000000000001 /* XCLocalSwiftPackageReference "CmuxSidecarChat" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/macOS/CmuxSidecarChat;
+		};
 		CA52A004CA52A004CA52A004 /* XCLocalSwiftPackageReference "CmuxCanvas" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/macOS/CmuxCanvas;
@@ -20561,6 +20603,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A6E0A0E00000000000000001 /* XCLocalSwiftPackageReference "CmuxAgentHome" */;
 			productName = CmuxAgentHome;
+		};
+		A6E0A2E00000000000000002 /* CmuxSidecarChatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A6E0A2E00000000000000001 /* XCLocalSwiftPackageReference "CmuxSidecarChatUI" */;
+			productName = CmuxSidecarChatUI;
+		};
+		A6E0A1E00000000000000002 /* CmuxSidecarChat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A6E0A1E00000000000000001 /* XCLocalSwiftPackageReference "CmuxSidecarChat" */;
+			productName = CmuxSidecarChat;
 		};
 		CA52A005CA52A005CA52A005 /* CmuxCanvas */ = {
 			isa = XCSwiftPackageProductDependency;
