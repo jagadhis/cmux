@@ -164,6 +164,17 @@ fi
 if [[ "${CMUX_STAGING_LOCAL_SIGNING:-}" == "1" ]]; then
   XCODEBUILD_ARGS+=(CODE_SIGN_ENTITLEMENTS=)
 fi
+# The Swift arm64 frontend can spin for hours on the whole-module Release
+# compile; CMUX_SWIFT_FRONTEND_WORKAROUND=1 applies reload.sh's workaround.
+if [[ "${CMUX_SWIFT_FRONTEND_WORKAROUND:-}" == "1" ]]; then
+  echo "==> Swift frontend workaround enabled for this build"
+  XCODEBUILD_ARGS+=(
+    SWIFT_ENABLE_BATCH_MODE=NO
+    DEBUG_INFORMATION_FORMAT=
+    GCC_GENERATE_DEBUGGING_SYMBOLS=NO
+    'OTHER_SWIFT_FLAGS=$(inherited) -Xllvm -aarch64-enable-global-isel-at-O=-1'
+  )
+fi
 XCODEBUILD_ARGS+=(build)
 
 xcodebuild "${XCODEBUILD_ARGS[@]}"
