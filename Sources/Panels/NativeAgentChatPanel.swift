@@ -30,7 +30,7 @@ final class NativeAgentChatPanel: Panel, ObservableObject {
 
     var displayIcon: String? { "bubble.left.and.text.bubble.right" }
 
-    /// Creates the pane and connects its session.
+    /// Creates the pane; its session connects when the chat first shows.
     ///
     /// - Parameters:
     ///   - threadId: The T3 thread to show.
@@ -39,8 +39,9 @@ final class NativeAgentChatPanel: Panel, ObservableObject {
         self.id = UUID()
         self.threadId = threadId
         self.transport = transport
+        // The view starts the session when the chat first shows, so the
+        // chats a session restore brings back don't all subscribe at once.
         self.session = Self.makeSession(threadId: threadId, transport: transport)
-        session.start()
     }
 
     /// Moves the pane to another thread, such as a sub-thread of the same task.
@@ -51,7 +52,6 @@ final class NativeAgentChatPanel: Panel, ObservableObject {
         session.close()
         threadId = newThreadId
         session = Self.makeSession(threadId: newThreadId, transport: transport)
-        session.start()
     }
 
     private static func makeSession(threadId: String, transport: any SidecarChatTransport) -> SidecarChatSession {
